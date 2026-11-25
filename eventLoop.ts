@@ -136,25 +136,25 @@
 
 
 
-function divide(num: number, divisor: number): Promise<void>{
-    return new Promise<number>((resolve) => {
-        resolve(num)}).
-        then((value) => {
-            if(divisor === 0){
-                throw new Error("На ноль делить нельзя")
-            }
-            else{return value / divisor}
-        }).
-        then((result) => {
-            console.log(result)
-        }).
-        catch((error) => {
-            return console.log(error.message)
-        }).
-        finally(() => {
-            return console.log("Вычисление завершено")
-        })
-}
+// function divide(num: number, divisor: number): Promise<void>{
+//     return new Promise<number>((resolve) => {
+//         resolve(num)}).
+//         then((value) => {
+//             if(divisor === 0){
+//                 throw new Error("На ноль делить нельзя")
+//             }
+//             else{return value / divisor}
+//         }).
+//         then((result) => {
+//             console.log(result)
+//         }).
+//         catch((error) => {
+//             return console.log(error.message)
+//         }).
+//         finally(() => {
+//             return console.log("Вычисление завершено")
+//         })
+// }
 
-divide(10, 2);
-divide(10, 0);
+// divide(10, 2);
+// divide(10, 0);
