@@ -158,3 +158,34 @@
 
 // divide(10, 2);
 // divide(10, 0);
+
+
+
+function getUser(): Promise<string>{
+    return new Promise<string>((resolve) => {
+        setTimeout(() => {
+            resolve("Пользователь получен")
+        },1000)
+    })
+};
+
+
+function getOrders(): Promise<string>{
+    return new Promise<string>((resolve) => {
+        setTimeout(() => {
+            resolve("Заказы получены")
+        },2000)
+    })
+};
+
+
+Promise.all([getUser(),getOrders()]).
+then((result) => {
+    console.log(result)
+}).
+catch((error) => {
+    console.log(error.message)
+}).
+finally(() => {
+    console.log("Загрузка завершена")
+})
