@@ -161,25 +161,120 @@
 
 
 
-function getUser(): Promise<string>{
+// function getUser(): Promise<string>{
+//     return new Promise<string>((resolve) => {
+//         setTimeout(() => {
+//             resolve("Пользователь получен")
+//         },1000)
+//     })
+// };
+
+
+// function getOrders(): Promise<string>{
+//     return new Promise<string>((resolve) => {
+//         setTimeout(() => {
+//             resolve("Заказы получены")
+//         },2000)
+//     })
+// };
+
+
+// Promise.all([getUser(),getOrders()]).
+// then((result) => {
+//     console.log(result)
+// }).
+// catch((error) => {
+//     console.log(error.message)
+// }).
+// finally(() => {
+//     console.log("Загрузка завершена")
+// })
+
+// function getUser():Promise<string>{
+//     return new Promise<string>((resolve) => {
+//         setTimeout(() => {
+//             resolve("Пользователь получен")
+//         },1000)
+//     })
+// }
+
+// function getOrders():Promise<string>{
+//     return new Promise<string>((_,reject) => {
+//         setTimeout(() => {
+//             reject(new Error("Ошибка загрузки заказов"))
+//         },2000)
+//     })
+// }
+
+// function getPayments():Promise<string>{
+//     return new Promise<string>((resolve) => {
+//         setTimeout(() => {
+//             resolve("Платежи получены")
+//         },3000)
+//     })
+// }
+
+
+// Promise.all([getUser(),getOrders(),getPayments()]).
+// then((result) => {
+//     console.log(result)
+// }).
+// catch((error) => {
+//     console.log(error.message)
+// }).
+// finally(() => {
+//     console.log("Загрузка завершена")
+// })
+
+
+
+// function getServer1(): Promise<string>{
+//     return new Promise<string>((resolve) => {
+//         setTimeout(() => {
+//             resolve("Ответ первого сервера")
+//         },3000)
+//     })
+// };
+
+// function getServer2(): Promise<string>{
+//     return new Promise<string>((resolve) => {
+//         setTimeout(() => {
+//             resolve("Ответ второго сервера")
+//         },1000)
+//     })
+// };
+
+
+// Promise.race([getServer1(),getServer2()]).
+// then((result) => {
+//     console.log(result)
+// }).
+// catch((error) => {
+//     console.log(error)
+// }).
+// finally(() => {
+//     console.log("Запрос завершён")
+// })
+
+
+
+function getData(): Promise<string>{
     return new Promise<string>((resolve) => {
         setTimeout(() => {
-            resolve("Пользователь получен")
-        },1000)
+            resolve("Данные получены")
+        },4000)
     })
 };
 
-
-function getOrders(): Promise<string>{
-    return new Promise<string>((resolve) => {
+function timeout():Promise<never>{
+    return new Promise<never>((_,reject) => {
         setTimeout(() => {
-            resolve("Заказы получены")
+            reject(new Error("Время ожидания истекло"))
         },2000)
     })
 };
 
-
-Promise.all([getUser(),getOrders()]).
+Promise.race([getData(), timeout()]).
 then((result) => {
     console.log(result)
 }).
@@ -187,5 +282,5 @@ catch((error) => {
     console.log(error.message)
 }).
 finally(() => {
-    console.log("Загрузка завершена")
+    console.log("Запрос завершён")
 })
