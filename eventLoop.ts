@@ -358,7 +358,7 @@ function getServer2(): Promise<string>{
 function getServer3(): Promise<string>{
     return new Promise<string>((resolve) => {
         setTimeout(() => {
-            resolve("Ответ второго сервера")
+            resolve("Ответ третьего сервера")
         },2000)
     })
 };
