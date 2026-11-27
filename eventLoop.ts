@@ -287,49 +287,89 @@
 
 
 
-function getUser(): Promise<string>{
-    return new Promise<string>((resolve) => {
+// function getUser(): Promise<string>{
+//     return new Promise<string>((resolve) => {
+//         setTimeout(() => {
+//             resolve("Пользователь получен")
+//         },1000)
+//     })
+// };
+
+
+// function getOrders(): Promise<string>{
+//     return new Promise<string>((_,reject) => {
+//         setTimeout(() => {
+//             reject("Ошибка загрузки заказов")
+//         },2000)
+//     })
+// };
+
+
+// function getPayments():Promise<string>{
+//     return new Promise<string>((resolve) => {
+//         setTimeout(() => {
+//             resolve("Платежи получены")
+//         },3000)
+//     })
+// };
+
+
+// Promise.allSettled([getUser(),getOrders(),getPayments()]).
+// then((results) => {
+//     let successCount = 0
+//     let errorCount = 0
+//     for(const result of results) {
+//         if(result.status === "fulfilled"){
+//             successCount += 1
+//             console.log(result.value)
+//         }
+//         else{
+//             errorCount += 1
+//             console.log(result.reason)
+//         }
+//     }
+//     console.log(`Успешных: ${successCount}`);
+//     console.log(`Ошибок: ${errorCount}`)
+// }).
+// finally(() => {
+//     console.log("Запрос завершён")
+// })
+
+
+
+function getServer1():Promise<string>{
+    return new Promise<string>((_,reject) => {
         setTimeout(() => {
-            resolve("Пользователь получен")
+            reject(new Error ("Сервер недоступен"))
         },1000)
     })
 };
 
 
-function getOrders(): Promise<string>{
-    return new Promise<string>((_,reject) => {
-        setTimeout(() => {
-            reject("Ошибка загрузки заказов")
-        },2000)
-    })
-};
-
-
-function getPayments():Promise<string>{
+function getServer2(): Promise<string>{
     return new Promise<string>((resolve) => {
         setTimeout(() => {
-            resolve("Платежи получены")
+            resolve("Ответ второго сервера")
         },3000)
     })
 };
 
 
-Promise.allSettled([getUser(),getOrders(),getPayments()]).
-then((results) => {
-    let successCount = 0
-    let errorCount = 0
-    for(const result of results) {
-        if(result.status === "fulfilled"){
-            successCount += 1
-            console.log(result.value)
-        }
-        else{
-            errorCount += 1
-            console.log(result.reason)
-        }
-    }
-    console.log(`Успешных: ${successCount}`);
-    console.log(`Ошибок: ${errorCount}`)
+function getServer3(): Promise<string>{
+    return new Promise<string>((resolve) => {
+        setTimeout(() => {
+            resolve("Ответ второго сервера")
+        },2000)
+    })
+};
+
+
+Promise.any([getServer1(), getServer2(), getServer3()]).
+then((result) => {
+    console.log(result)
+}).
+catch((error) => {
+    console.log(error.message)
 }).
 finally(() => {
     console.log("Запрос завершён")
