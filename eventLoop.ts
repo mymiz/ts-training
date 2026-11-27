@@ -337,40 +337,40 @@
 
 
 
-function getServer1():Promise<string>{
-    return new Promise<string>((_,reject) => {
-        setTimeout(() => {
-            reject(new Error ("Сервер недоступен"))
-        },1000)
-    })
-};
+// function getServer1():Promise<string>{
+//     return new Promise<string>((_,reject) => {
+//         setTimeout(() => {
+//             reject(new Error ("Сервер недоступен"))
+//         },1000)
+//     })
+// };
 
 
-function getServer2(): Promise<string>{
-    return new Promise<string>((resolve) => {
-        setTimeout(() => {
-            resolve("Ответ второго сервера")
-        },3000)
-    })
-};
+// function getServer2(): Promise<string>{
+//     return new Promise<string>((resolve) => {
+//         setTimeout(() => {
+//             resolve("Ответ второго сервера")
+//         },3000)
+//     })
+// };
 
 
-function getServer3(): Promise<string>{
-    return new Promise<string>((resolve) => {
-        setTimeout(() => {
-            resolve("Ответ третьего сервера")
-        },2000)
-    })
-};
+// function getServer3(): Promise<string>{
+//     return new Promise<string>((resolve) => {
+//         setTimeout(() => {
+//             resolve("Ответ третьего сервера")
+//         },2000)
+//     })
+// };
 
 
-Promise.any([getServer1(), getServer2(), getServer3()]).
-then((result) => {
-    console.log(result)
-}).
-catch((error) => {
-    console.log(error.message)
-}).
-finally(() => {
-    console.log("Запрос завершён")
-})
+// Promise.any([getServer1(), getServer2(), getServer3()]).
+// then((result) => {
+//     console.log(result)
+// }).
+// catch((error) => {
+//     console.log(error.message)
+// }).
+// finally(() => {
+//     console.log("Запрос завершён")
+// })
