@@ -258,28 +258,78 @@
 
 
 
-function getData(): Promise<string>{
+// function getData(): Promise<string>{
+//     return new Promise<string>((resolve) => {
+//         setTimeout(() => {
+//             resolve("Данные получены")
+//         },4000)
+//     })
+// };
+
+// function timeout():Promise<never>{
+//     return new Promise<never>((_,reject) => {
+//         setTimeout(() => {
+//             reject(new Error("Время ожидания истекло"))
+//         },2000)
+//     })
+// };
+
+// Promise.race([getData(), timeout()]).
+// then((result) => {
+//     console.log(result)
+// }).
+// catch((error) => {
+//     console.log(error.message)
+// }).
+// finally(() => {
+//     console.log("Запрос завершён")
+// })
+
+
+
+function getUser(): Promise<string>{
     return new Promise<string>((resolve) => {
         setTimeout(() => {
-            resolve("Данные получены")
-        },4000)
+            resolve("Пользователь получен")
+        },1000)
     })
 };
 
-function timeout():Promise<never>{
-    return new Promise<never>((_,reject) => {
+
+function getOrders(): Promise<string>{
+    return new Promise<string>((_,reject) => {
         setTimeout(() => {
-            reject(new Error("Время ожидания истекло"))
+            reject("Ошибка загрузки заказов")
         },2000)
     })
 };
 
-Promise.race([getData(), timeout()]).
-then((result) => {
-    console.log(result)
-}).
-catch((error) => {
-    console.log(error.message)
+
+function getPayments():Promise<string>{
+    return new Promise<string>((resolve) => {
+        setTimeout(() => {
+            resolve("Платежи получены")
+        },3000)
+    })
+};
+
+
+Promise.allSettled([getUser(),getOrders(),getPayments()]).
+then((results) => {
+    let successCount = 0
+    let errorCount = 0
+    for(const result of results) {
+        if(result.status === "fulfilled"){
+            successCount += 1
+            console.log(result.value)
+        }
+        else{
+            errorCount += 1
+            console.log(result.reason)
+        }
+    }
+    console.log(`Успешных: ${successCount}`);
+    console.log(`Ошибок: ${errorCount}`)
 }).
 finally(() => {
     console.log("Запрос завершён")
