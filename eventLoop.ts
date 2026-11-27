@@ -376,7 +376,6 @@
 // })
 
 
-<<<<<<< HEAD
 // function getServer1(): Promise<never>{
 //     return new Promise<never>((_,reject) => {
 //         setTimeout(() => {
@@ -416,44 +415,3 @@
 // finally(() => {
 //     console.log("Запрос завершен")
 // })
-=======
-function getServer1(): Promise<never>{
-    return new Promise<never>((_,reject) => {
-        setTimeout(() => {
-            reject(new Error("Ошибка первого сервера"))
-        },3000)
-    })
-};
-
-
-function getServer2(): Promise<never>{
-    return new Promise<never>((_,reject) => {
-        setTimeout(() => {
-            reject(new Error("Ошибка второго сервера"))
-        },1000)
-    })
-};
-
-
-function getServer3():Promise<never>{
-    return new Promise<never>((_,reject) => {
-        setTimeout(() => {
-            reject(new Error("Ошибка третьего сервера"))
-        },2000)
-    })
-};
-
-
-Promise.any([getServer1(),getServer2(),getServer3()]).
-catch((errors) => {
-    console.log(errors.message);
-    console.log(errors.errors);
-
-    for(const error of errors.errors){
-        console.log(error.message)
-    }
-}).
-finally(() => {
-    console.log("Запрос завершен")
-})
->>>>>>> f9a42b026dccdf21b9503935cefa96f4f021d14c
